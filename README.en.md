@@ -1,212 +1,61 @@
-# SayAll
+# XMmic
 
-[简体中文](README.md)
+XMmic is a personal macOS Bluetooth voice-remote app derived from
+[HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app). It retains the upstream BLE,
+ATVV voice, CoreAudio, IOHID, and virtual-audio functionality while introducing a redesigned
+macOS settings shell, a personal build workflow, and an independent icon.
 
-[Website](https://sayall.app/en/) · [Setup tutorial](https://sayall.app/en/tutorial/)
+> **Unofficial derivative.** This repository is not an official SayAll release and is not affiliated
+> with, sponsored by, endorsed by, or supported by the upstream maintainers. Problems caused by this
+> modified version should not be attributed to the upstream project.
 
-<p>
-  <a href="https://github.com/HD838A/remote-mic-app/stargazers">
-    <img src="https://img.shields.io/github/stars/HD838A/remote-mic-app?style=social" alt="GitHub Stars">
-  </a>
-</p>
+## Upstream relationship
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://my.feishu.cn/docx/AgEhdekvKoVDUkxkdT0c7BDcnjb"><img src="Screenshots/community-entry-qrcode.png" alt="SayAll permanent community entry" width="220"></a><br>
-      <strong>Permanent entry</strong><br>
-      <a href="https://my.feishu.cn/docx/AgEhdekvKoVDUkxkdT0c7BDcnjb">Open the latest community page</a>
-    </td>
-    <td align="center">
-      <img src="Screenshots/wechat-group-qrcode.jpg" alt="SayAll WeChat group QR code" width="220"><br>
-      <strong>WeChat group</strong><br>
-      Scan in WeChat to join
-    </td>
-    <td align="center">
-      <a href="Screenshots/xhs-sayall.jpg"><img src="Screenshots/xhs-sayall.jpg" alt="SayAll Xiaohongshu QR code" width="220"></a><br>
-      <strong>Xiaohongshu</strong><br>
-      Scan to follow SayAll
-    </td>
-  </tr>
-</table>
+- Upstream: [HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app)
+- Current upstream baseline: `1d3f28f32a37f84a57693a26c16a59a16770b197`
+- Fork changes: Loop-style settings sidebar, Luminare UI dependency, XMmic personal build, and a new remote-control icon
+- Compatibility identifiers such as `com.hd838a.RemoteMic`, the `RemoteMic` executable, and
+  `MiRemoteV 2ch` remain unchanged to preserve permissions and device compatibility. Their presence
+  does not imply an official identity or trademark license.
 
-iOS app beta: [Join the TestFlight public beta](https://testflight.apple.com/join/J8k8fb7v)
-
-The Mac app continues to be distributed directly. Mac App Store submission is paused, while the current App Store launch focus is the iOS app and its Apple Watch app.
-
-![SayAll — a voice remote for Vibe Coding](Screenshots/Remote-Mic-Introduce-1.png)
-
-**SayAll does more than listen. It also acts and helps you remember.**
-
-**Speak to type. Press once to do more. Revisit what you said.**
-
-SayAll is a macOS app that turns a compatible Bluetooth voice remote into a wireless microphone for your Mac. It starts with effortless voice input, then connects common actions, app-specific button profiles, and the words you explicitly choose to keep.
-
-SayAll is built natively with SwiftUI. While running in the background, it uses less than 0.5% CPU and around 50 MB of memory—lighter than a single Chrome tab.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Screenshots/connection-and-voice-dark-en.png">
-  <img alt="Connection and Voice settings" src="Screenshots/connection-and-voice-en.png">
-</picture>
-
-## SayAll does more than listen
-
-### Speak to type
-
-Hold to speak and release to stop. Add text to the app you are using without interrupting a meeting or pausing your music. SayAll does not automatically change the Mac's default input or output devices.
-
-### Press once to do more (new capability, real-world validation in progress)
-
-Action sequences can run several supported local steps in order, then bind them to a click, double-click, or long press. They are designed for stable, repeatable workflows—not arbitrary scripts, unlimited automation, or remote execution.
-
-### The right controls for each app (candidate capability)
-
-One remote can keep multiple complete button profiles. Switch them manually or explicitly enable matching by the active app; unmatched apps return to the default profile. Full validation with physical remotes and third-party apps is still in progress.
-
-### Revisit what you said (candidate capability awaiting full voice validation)
-
-After you enable Revisit, SayAll keeps only final text entered through SayAll and organizes it by app and date on this Mac. Local Agent Access can then create separate, revocable, read-only MCP authorization for each AI client.
-
-- Revisit and Local Agent Access are off by default.
-- No audio, complete conversations, other people's replies, or surrounding text is stored.
-- There is no cloud sync or cross-device sync.
-- MCP uses local `stdio` and opens no HTTP or TCP listener.
-- SayAll does not upload Revisit data, but a third-party AI client may send retrieved text to its cloud model.
-
-## Requirements
-
-- Apple Silicon Mac with macOS 14 or later, or Intel Mac with macOS 13 or later
-- Xiaomi Bluetooth Remote 2 Pro
-- For voice input, install the compatible microphone included with the installer, or use an existing loopback device such as BlackHole 2ch.
+For official builds, notarized installers, complete documentation, and upstream support, use the upstream repository.
 
 ## Download and install
 
-- Setup tutorial: [Open the website tutorial](https://sayall.app/en/tutorial/).
+These links are for official upstream releases only; they do not distribute the modified XMmic build:
 
-- Latest stable release (Apple Silicon): download it through the permanent [Cloudflare CDN entry](https://download.sayall.app/mac). The current stable entry provides only the Apple Silicon package and does not change between versions.
-- Latest pre-release (Apple Silicon / Intel): open [GitHub Releases](https://github.com/HD838A/remote-mic-app/releases), find the newest macOS candidate marked **Pre-release** in the release list, and download the DMG for your Mac architecture. Until a release containing the Intel package is promoted to stable, Intel users should download the latest pre-release DMG whose name includes `Intel`.
+- Latest stable release (Apple Silicon): [Download the upstream stable release](https://download.sayall.app/mac)
+- Latest pre-release (Apple Silicon / Intel): [View upstream releases](https://github.com/HD838A/remote-mic-app/releases)
+- Upstream public iPhone beta: [Join with TestFlight](https://testflight.apple.com/join/J8k8fb7v)
 
-The Apple Silicon installer is named `Remote-Mic-<version>.dmg`; the Intel installer is named `Remote-Mic-<version>-Intel.dmg`. They are not interchangeable.
+XMmic is currently available only as the local source build described below.
 
-The DMG has one ordinary installation entry: double-click **Install Remote Mic.pkg** on Apple Silicon, or **Install Remote Mic Intel.pkg** on Intel Macs. It installs **SayAll.app** and checks the existing MiRemoteV 2ch. A healthy compatible driver is kept in place; a missing or unusable driver is installed or updated. Advanced users who need only the app can download the app-only ZIP from the same Release.
+## Local build
 
-Starting with v1.3.0, official release packages are signed with an Apple Developer ID and notarized by Apple. Download only through the official Cloudflare CDN entry or this project's GitHub Releases. To verify a DMG, use `Remote-Mic-<version>.dmg.sha256` from the same GitHub Release; it lists both architecture-specific DMGs by filename.
+Open `Package.swift` in Xcode, select the `RemoteMic` scheme and `My Mac`, then run it. To create the personal local build:
 
-## First use
+```bash
+./scripts/build-personal-app.sh
+open dist/XMmic.app
+```
 
-1. Turn on Bluetooth in System Settings.
-2. Hold the remote Home and Menu buttons together to enter pairing mode.
-3. Pair the device named MI RC, Xiaomi Bluetooth Remote 2 Pro, or 小米蓝牙语音遥控器.
-4. Launch SayAll and grant Bluetooth access when asked.
-5. To customize ordinary buttons, also grant Input Monitoring and Accessibility. Restarting the app is required only after changing those macOS permissions.
+The output is ad-hoc signed for local testing only. This repository currently provides no Developer ID signed or Apple-notarized binary installer.
 
-SayAll appears in the Dock and remains in the menu bar after launch:
+## License, copyright, and marks
 
-- Click the Dock icon to open Settings.
-- Left-click the icon to open Settings.
-- Right-click the icon to show status, reconnect, logs, About, version, update, GitHub, language, and Quit actions.
+The software and modifications remain licensed under [`GPL-3.0-only`](LICENSE.md). Preserve upstream copyright, source, third-party attribution, and the license when distributing a modified version.
 
-SayAll opens its main window by default on ordinary launches. The **About** page at the bottom of the Settings sidebar provides version, update, version history, glossary, GitHub, language, Dock display, and launch controls. Turn off **Open main window at launch** to keep ordinary launches in the menu bar; an update relaunch still opens the main window unconditionally. Turn off **Show app icon in the Dock** to keep SayAll available only from its menu bar entry; the Dock icon can be restored from the same page.
+- Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- Copyright and provenance: [COPYRIGHT.en.md](COPYRIGHT.en.md)
+- Icon and upstream-brand notice: [LOGO-LICENSE.en.md](LOGO-LICENSE.en.md)
+- The upstream proprietary App Icon is not used by XMmic.
+- “SayAll,” “无线麦,” and “Remote Mic” appear only for attribution, compatibility identifiers, and historical references. No upstream trademark license or endorsement is claimed.
 
-**App Language** displays **System Default**, **简体中文**, and **English** together. The settings window, status text, menu, and built-in help follow the selection. System permission prompts and third-party panels continue to use the language selected by macOS when they are next opened.
+The software is provided without warranty as described by GPL-3.0.
 
-The app checks for updates once per day and asks before installing a newer version; it does not silently download or install updates. **Check for Updates…** is available from both the About page and the right-click menu. **Check for pre-release updates** on the About page is off by default; when enabled, automatic and manual checks also include the latest GitHub pre-release candidate. Sparkle updates the app bundle only; the compatible microphone driver is managed by the installer in the DMG. If an older installation still uses the Remote Mic.app or 无线麦.app path, an in-app update keeps that existing path. Run the installer PKG from a new DMG once to migrate it to the canonical SayAll.app filename.
+## Acknowledgements
 
-## Use voice input
-
-1. Open **Connection & Voice**.
-2. Select **Refresh Audio Devices**.
-3. Select **MiRemoteV 2ch**, or another loopback device you already installed.
-4. Choose the same device as the microphone in the app that receives dictation or voice input.
-5. Click the target text field, hold the remote voice button to speak, then release it to finish.
-
-To confirm the audio path, send a one-second test tone or inspect input level in QuickTime Player's **New Audio Recording** window.
-
-### Typeless compatibility
-
-Tap-to-toggle voice tools such as Typeless are incompatible with the 小米蓝牙遥控器 2 Pro's default Fn-hold behavior. Enable **Simulate Fn Tap on Voice Key** under **Connection & Voice** to send one Fn tap when the voice stream starts and a matching tap after queued audio drains. Typeless and SayAll must still select the same loopback device, and SayAll needs Accessibility permission.
-
-You must still **hold the 小米蓝牙遥控器 2 Pro voice key while speaking and release it to finish**. The 小米蓝牙遥控器 2 Pro firmware stops microphone audio when the key is released, so this is not continuous or hands-free recording. The mode is off by default; keep it off for Fn-hold tools such as Doubao Input Method. Missing permission or incomplete 小米蓝牙遥控器 2 Pro HID mapping automatically disables the mode and restores the default Fn-hold mapping.
-
-If Doubao Input Method cannot see an ordinary virtual microphone, install **MiRemoteV 2ch** with **Install Remote Mic.pkg**, then select it in SayAll. See the [Doubao Input Method Compatibility Guide](Resources/豆包输入法兼容说明.en.md).
-
-## Customize remote buttons
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Screenshots/key-mapping-dark-en.png">
-  <img alt="Button mapping settings" src="Screenshots/key-mapping-en.png">
-</picture>
-
-Open **Button Mapping** and enable custom mapping to change direction, OK, Back, Home, Menu, TV, Power, and volume buttons.
-
-Each ordinary button supports a single-click action and optional double-click and long-press actions. Available actions include keyboard input, system volume, playback control, launching installed apps, and custom keyboard shortcuts. A shortcut can be chosen from common combinations such as Copy, Paste, and Spotlight, assembled from an on-page standard keyboard with modifiers, F1–F20, navigation keys, a numeric keypad, or standalone left/right modifiers, or recorded from a physical keyboard as before.
-
-**Open Custom App** lets you select any local `.app`, then either open it only, send its focus shortcut after activation, or record a target input field once and focus it automatically. Re-record the target if an app update changes its interface. SayAll does not use fixed screen coordinates or save text from the input field.
-
-- Without double-click or long-press configuration, single-click keeps its immediate response and hold-to-repeat behavior.
-- A double-click waits about 0.3 seconds so the app can distinguish a single click.
-- A long press triggers after about 0.55 seconds and suppresses the single-click action.
-- Buttons with a configured double-click or long-press do not hold-repeat, preventing multiple actions from firing at once.
-
-The voice button is always reserved for voice input and Fn functions and does not participate in ordinary button mapping.
-
-## Usage statistics
-
-The **Statistics** page shows remote button presses, voice duration, and the longest individual voice sessions for the selected day, week, or all-time range. All statistics stay on this Mac and are never uploaded.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Screenshots/statistics-dark-en.png">
-  <img alt="SayAll usage statistics" src="Screenshots/statistics-en.png">
-</picture>
-
-## Local AI / Agent setup
-
-After explicit user consent, 无线麦SayAll.app can expose local Reflections history as read-only data to Codex, Claude Code, Cursor, OpenCode, and other clients through the bundled Swift MCP Helper. No Node.js or development runtime is required.
-
-For AI-assisted installation, consent, client connection, and verification, give the agent the [AI Installation and MCP Setup Guide](AI_SETUP.en.md).
-
-## Permissions and privacy
-
-- Bluetooth: connect to the remote and receive voice.
-- Input Monitoring: identify ordinary remote buttons.
-- Accessibility: send mapped button actions to the active app.
-
-SayAll does not upload or store voice, does not change the system default input or output device, and does not log voice content, Bluetooth addresses, or peripheral identifiers.
-
-## Uninstall
-
-1. Quit SayAll.
-2. Download and run **Uninstall Remote Mic.pkg** from the same GitHub Release to remove MiRemoteV 2ch.
-3. Delete **SayAll.app** from Applications.
-
-Uninstalling the compatible microphone does not change or remove BlackHole.
-
-When installing over an older release, the installer recognizes legacy `/Applications/Remote Mic.app` and `/Applications/无线麦.app` bundles only when their bundle identifier is `com.hd838a.RemoteMic`. After the new **SayAll.app** has been installed and verified, matching legacy bundles are moved to Trash with collision-safe names so they remain recoverable. If Trash is unavailable, or a bundle at either legacy path is unrelated, it is left untouched.
-
-## Troubleshooting
-
-Read the [Troubleshooting Guide](TROUBLESHOOTING.en.md) first. The complete onboarding flow is in the [First-Install Guide](Resources/首次安装说明.en.md).
-
-For development, build, protocol, test, and release details, see the [Technical Documentation](TECHNICAL.en.md).
-
-## ⭐ Star History
-
-<p align="center">
-  <a href="https://github.com/HD838A/remote-mic-app/stargazers">
-    <img src="https://raw.githubusercontent.com/HD838A/remote-mic-app/star-history/assets/star-history.svg" alt="Star History Chart" width="100%">
-  </a>
-</p>
-
-## License and sources
-
-The macOS app, driver, and related software code in this repository are GPL-3.0-only. The iOS app is now maintained in a separate private repository and continues to be distributed through the TestFlight beta link above. The macOS app logo and app icon are proprietary brand assets that require a separate grant; see [LOGO-LICENSE.en.md](LOGO-LICENSE.en.md). Full copyright and third-party information is available in [COPYRIGHT.en.md](COPYRIGHT.en.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-The project was originally forked from [nijez/open-voice-bridge](https://github.com/nijez/open-voice-bridge) and is now maintained independently in this repository.
-
-The MiRemoteV 2ch naming and USB-transport compatibility approach for Doubao device enumeration were informed by [VincentKingHsu/MiRemoteVoice](https://github.com/VincentKingHsu/MiRemoteVoice) v1.0.0-beta.1 (MIT). This project does not reuse that project's binary replacement script. Instead, it independently derives MiRemoteV2ch.driver from [ExistentialAudio/BlackHole](https://github.com/ExistentialAudio/BlackHole) v0.7.1 at commit e2b22aaaba4e507a097131704bf96dabc004d9cf under GPL-3.0. The driver has a separate identity, coexists with BlackHole, and never overwrites or removes BlackHole files.
-
-## Other projects
-
-- [Vibe PPT Web Template](https://github.com/GetSayAll/vibe-ppt-web-template)
-- [Claude Code Config](https://github.com/HD838A/claude-code-config)
-- [DJI 4G Mac](https://github.com/HD838A/dji-4g-mac)
+- [HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app)
+- [nijez/open-voice-bridge](https://github.com/nijez/open-voice-bridge)
+- [ExistentialAudio/BlackHole](https://github.com/ExistentialAudio/BlackHole)
+- [MrKai77/Luminare](https://github.com/MrKai77/Luminare)

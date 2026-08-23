@@ -1,5 +1,16 @@
 # Third-party notices
 
+## Luminare
+
+- Project: `MrKai77/Luminare`
+- Source: <https://github.com/MrKai77/Luminare>
+- Pinned source revision: `befaaa264d7bc65e0f85b76509f267d22be4da39`
+- License: BSD 3-Clause
+
+The macOS settings shell uses Luminare's divided layout, sidebar surface, and related SwiftUI styling. Luminare is linked as a Swift Package dependency and does not participate in Bluetooth, audio, HID, persistence, or remote-control behavior.
+
+Luminare depends on `siteline/swiftui-introspect` version `1.3.0` and `lorenzofiamingo/swiftui-variadic-views` version `1.0.0`; both are distributed under the MIT License. Their pinned revisions are recorded in `Package.resolved`.
+
 ## remote-bridge-hub
 
 - Project: `xxb26553663-star/remote-bridge-hub`
