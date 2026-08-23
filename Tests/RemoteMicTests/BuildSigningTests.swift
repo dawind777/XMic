@@ -4,6 +4,28 @@ import Testing
 
 @Suite("Build signing")
 struct BuildSigningTests {
+    @Test func personalBrandBuildKeepsCompatibilityIdentifiersAndUsesDedicatedAssets() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let scriptSource = try String(
+            contentsOf: root.appendingPathComponent("scripts/build-personal-app.sh"),
+            encoding: .utf8
+        )
+
+        #expect(scriptSource.contains("PERSONAL_APP_NAME:-XMmic"))
+        #expect(scriptSource.contains("dist/SayAll.app"))
+        #expect(scriptSource.contains("Resources/XMmicAppIcon.icns"))
+        #expect(scriptSource.contains("CFBundleDisplayName"))
+        #expect(scriptSource.contains("app.name"))
+        #expect(scriptSource.contains("无线麦SayAll\\.app"))
+        #expect(scriptSource.contains("s/SayAll/"))
+        #expect(scriptSource.contains("s/无线麦/"))
+        #expect(!scriptSource.contains("CFBundleIdentifier"))
+        #expect(!scriptSource.contains("CFBundleExecutable"))
+    }
+
     @Test func appIconUsesTransparentMacOSAsset() throws {
         let root = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()

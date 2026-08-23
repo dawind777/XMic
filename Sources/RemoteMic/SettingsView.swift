@@ -2,6 +2,7 @@ import AppKit
 import Charts
 import Combine
 import CoreBluetooth
+import Luminare
 import SayAllMacRemoteCore
 import SayAllMacRemoteUI
 import SwiftUI
@@ -42,6 +43,19 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .transcripts: return "text.bubble.fill"
         case .permissions: return "shield.lefthalf.filled"
         case .about: return "info.circle"
+        }
+    }
+
+    var accentColor: Color {
+        switch self {
+        case .connection: return .blue
+        case .privateFeature: return .purple
+        case .macros: return .indigo
+        case .mapping: return .orange
+        case .statistics: return .green
+        case .transcripts: return .cyan
+        case .permissions: return .red
+        case .about: return .gray
         }
     }
 }
@@ -248,16 +262,24 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        HStack(spacing: 0) {
-            sidebar
-                .frame(width: 108)
-            Color(nsColor: .separatorColor)
-                .frame(width: 1)
-                .frame(maxHeight: .infinity)
-                .ignoresSafeArea(.container, edges: .top)
+        LuminareDividedStack {
+            LuminareSidebar {
+                sidebar
+            }
+            .frame(width: 218)
+            .padding(.top, 42)
+            .luminareBackground()
+            .overlay(alignment: .top) {
+                WindowDragArea()
+                    .frame(height: 42)
+                    .accessibilityHidden(true)
+            }
+
             selectedPage
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(Color(nsColor: .windowBackgroundColor).ignoresSafeArea())
+        .ignoresSafeArea()
         .environment(\.locale, localization.locale)
         .frame(
             minWidth: minimumContentSize.width,
@@ -441,34 +463,41 @@ struct SettingsView: View {
     }
 
     private var sidebar: some View {
-        VStack(spacing: 0) {
-            WindowDragArea()
-                .frame(height: 56)
-                .accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 4) {
+            Text(localization.text("app.name"))
+                .font(.system(size: 17, weight: .semibold))
+                .padding(.horizontal, 14)
+                .padding(.bottom, 10)
+
             ForEach(visibleSections) { section in
                 sidebarButton(section)
             }
+
             Spacer(minLength: 0)
+
             Button {
                 selectedSection = .about
                 expandedShareSection = .about
             } label: {
-                VStack(spacing: 7) {
+                HStack(spacing: 10) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 21, weight: .semibold))
+                        .font(.system(size: 13, weight: .semibold))
+                        .frame(width: 22, height: 22)
                     Text("share.action")
                         .font(.system(size: 13, weight: .semibold))
+                    Spacer(minLength: 0)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .compatibilityFocusEffectDisabled()
             .foregroundStyle(Color.secondary)
             .accessibilityLabel(Text("share.sidebar.accessibility_label"))
         }
-        .background(Color(nsColor: .controlBackgroundColor))
+        .padding(.horizontal, 8)
+        .padding(.bottom, 10)
     }
 
     private var visibleSections: [SettingsSection] {
@@ -483,11 +512,21 @@ struct SettingsView: View {
 
     private func sidebarButton(_ section: SettingsSection) -> some View {
         Button {
-            selectedSection = section
+            withAnimation(.smooth(duration: 0.22)) {
+                selectedSection = section
+            }
         } label: {
-            VStack(spacing: 7) {
-                Image(systemName: sectionSystemImage(section))
-                    .font(.system(size: 21, weight: .semibold))
+            HStack(spacing: 10) {
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(section.accentColor.gradient)
+                    .overlay {
+                        Image(systemName: sectionSystemImage(section))
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .shadow(color: .black.opacity(0.28), radius: 1, y: 1)
+                    }
+                    .frame(width: 23, height: 23)
+
                 if section == .privateFeature || section == .macros {
                     Text(sectionTitle(section))
                         .font(.system(size: 13, weight: .semibold))
@@ -495,15 +534,20 @@ struct SettingsView: View {
                     Text(section.title)
                         .font(.system(size: 13, weight: .semibold))
                 }
+
+                Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .compatibilityFocusEffectDisabled()
-        .foregroundStyle(selectedSection == section ? Color.accentColor : Color.secondary)
-        .background(selectedSection == section ? Color.accentColor.opacity(0.10) : Color.clear)
+        .foregroundStyle(selectedSection == section ? Color.primary : Color.secondary)
+        .background(
+            selectedSection == section ? Color.accentColor.opacity(0.16) : Color.clear,
+            in: RoundedRectangle(cornerRadius: 8)
+        )
         .accessibilityAddTraits(selectedSection == section ? .isSelected : [])
     }
 

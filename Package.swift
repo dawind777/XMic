@@ -5,6 +5,10 @@ import PackageDescription
 var packageDependencies: [Package.Dependency] = [
     .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.9.4"),
     .package(
+        url: "https://github.com/MrKai77/Luminare.git",
+        revision: "befaaa264d7bc65e0f85b76509f267d22be4da39"
+    ),
+    .package(
         url: "https://github.com/GetSayAll/sayall-mac-remote.git",
         revision: "3f3c782180eef4024b53941c1f65d80e7cff4c66"
     ),
@@ -12,6 +16,7 @@ var packageDependencies: [Package.Dependency] = [
 var remoteMicDependencies: [Target.Dependency] = [
     "AudioExceptionGuard",
     "SayAllMCPKit",
+    .product(name: "Luminare", package: "Luminare"),
     .product(name: "Sparkle", package: "Sparkle"),
     .product(name: "SayAllMacRemoteCore", package: "sayall-mac-remote"),
     .product(name: "SayAllMacRemoteUI", package: "sayall-mac-remote"),

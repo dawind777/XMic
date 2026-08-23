@@ -1,45 +1,22 @@
-# SayAll App Logo License
+# XMmic Icon and Upstream Brand Notice
 
-[简体中文](LOGO-LICENSE.md)
+## XMmic icon
 
-Copyright (C) 2026 HD838A. All rights reserved.
+The following files are newly generated replacement assets for the XMmic derivative and do not copy or adapt the proprietary upstream SayAll icon:
 
-## Scope
+- `Resources/AppIcon.png`
+- `Resources/AppIcon.icns`
+- `Resources/XMmicAppIcon.png`
+- `Resources/XMmicAppIcon.icns`
 
-This license applies only to the following brand assets and versions generated from or derived from them:
+The icon was produced with an OpenAI image-generation tool from a prompt describing a minimal technology-themed remote control, graphite background, cyan-blue glow, and no text or brand marks. No exclusive rights are claimed in purely AI-generated material beyond those available under applicable law. The icon may not be used to imply upstream authorization, endorsement, sponsorship, or affiliation.
 
-- Resources/AppIcon.png
-- Resources/AppIcon.icns
+## Upstream brand assets
 
-These brand assets are not covered by the GPL-3.0-only license for the macOS software code. Menu-bar status icons, program code, and other resources not listed in this section are outside this license.
+The original upstream App Icon is a separately licensed proprietary brand asset outside the software's GPL-3.0-only license. XMmic replaces that icon and claims no rights in the original icon, the “SayAll” or “无线麦” names, or other upstream branding.
 
-## Permitted use
-
-You may copy and distribute these brand assets unchanged only:
-
-1. as part of unmodified official SayAll source code or official binary releases;
-2. in screenshots, reviews, tutorials, news coverage, or documentation that accurately describes the official SayAll project;
-3. where applicable law otherwise permits it.
-
-## Uses requiring prior written authorization
-
-You must obtain prior written authorization from the copyright owner before:
-
-1. using the brand assets as the icon, logo, or brand identity of another app, fork, modified version, product, service, or project;
-2. modifying, adapting, redrawing, animating, or creating a derivative likely to be confused with the official logo;
-3. using the brand assets in advertising, merchandise, endorsement, or commercial brand activity;
-4. implying authorization, endorsement, sponsorship, or collaboration by official SayAll.
-
-Forks and modified releases must replace these brand assets with assets they are authorized to use.
-
-## No trademark grant
-
-This license grants no trademark, trade-name, official-status, or endorsement rights.
-
-## Applicable copies
-
-This license applies to source or binary copies distributed with this file.
+Upstream names may remain in attribution, compatibility identifiers, and historical documentation. Those references exist only for accurate provenance and technical compatibility and grant no trademark license or official status.
 
 ## Software license
 
-Except for the app logo and app icon assets expressly listed in this license and separately identified third-party materials, the macOS app, driver, and related software remain licensed under GPL-3.0-only; see [LICENSE.md](LICENSE.md).
+Except for separately identified third-party material, the macOS app, driver, and related software code remain available under `GPL-3.0-only`; see [LICENSE.md](LICENSE.md).
