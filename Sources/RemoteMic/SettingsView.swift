@@ -184,6 +184,7 @@ struct SettingsView: View {
     @ObservedObject private var updateInformation: UpdateInformationStore
     @EnvironmentObject private var localization: LocalizationStore
 
+    private let allowsSoftwareUpdates: Bool
     private let checkForUpdates: () -> Void
     private let refreshUpdateInformation: () -> Void
     private let setDockIconVisible: (Bool) -> Void
@@ -230,6 +231,7 @@ struct SettingsView: View {
     init(
         model: BridgeAppModel,
         updateInformation: UpdateInformationStore,
+        allowsSoftwareUpdates: Bool = true,
         checkForUpdates: @escaping () -> Void = {},
         refreshUpdateInformation: @escaping () -> Void = {},
         setDockIconVisible: @escaping (Bool) -> Void = { _ in },
@@ -246,6 +248,7 @@ struct SettingsView: View {
         macroFeature = model.macroFeature
         loginItemService = model.loginItemService
         self.updateInformation = updateInformation
+        self.allowsSoftwareUpdates = allowsSoftwareUpdates
         self.checkForUpdates = checkForUpdates
         self.refreshUpdateInformation = refreshUpdateInformation
         self.setDockIconVisible = setDockIconVisible
@@ -2510,7 +2513,9 @@ struct SettingsView: View {
                                         .contentShape(Rectangle())
                                     }
 
-                                    if case let .available(update) = updateInformation.state {
+                                    if !allowsSoftwareUpdates {
+                                        EmptyView()
+                                    } else if case let .available(update) = updateInformation.state {
                                         HStack(spacing: 8) {
                                             VStack(alignment: .leading, spacing: 4) {
                                                 Text("about.version.latest")
@@ -2564,28 +2569,32 @@ struct SettingsView: View {
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                                Divider()
+                                if allowsSoftwareUpdates {
+                                    Divider()
 
-                                VStack(alignment: .leading, spacing: 12) {
-                                    updateInformationContent
+                                    VStack(alignment: .leading, spacing: 12) {
+                                        updateInformationContent
+                                    }
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                                 }
-                                .frame(maxWidth: .infinity, alignment: .leading)
                             }
 
-                            Divider()
+                            if allowsSoftwareUpdates {
+                                Divider()
 
-                            HStack(spacing: 20) {
-                                Spacer()
+                                HStack(spacing: 20) {
+                                    Spacer()
 
-                                VStack(alignment: .trailing, spacing: 3) {
-                                    Toggle(
-                                        "about.version.check_prerelease",
-                                        isOn: $settings.checksForPreReleaseUpdates
-                                    )
-                                    .toggleStyle(.switch)
-                                    Text("about.version.check_prerelease_help_short")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                    VStack(alignment: .trailing, spacing: 3) {
+                                        Toggle(
+                                            "about.version.check_prerelease",
+                                            isOn: $settings.checksForPreReleaseUpdates
+                                        )
+                                        .toggleStyle(.switch)
+                                        Text("about.version.check_prerelease_help_short")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
                             }
                         }

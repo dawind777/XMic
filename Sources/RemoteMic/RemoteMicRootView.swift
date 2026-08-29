@@ -4,6 +4,7 @@ struct RemoteMicRootView: View {
     let model: BridgeAppModel
     @ObservedObject private var settings: AppSettings
     @ObservedObject private var updateInformation: UpdateInformationStore
+    let allowsSoftwareUpdates: Bool
     let checkForUpdates: () -> Void
     let refreshUpdateInformation: () -> Void
     let setDockIconVisible: (Bool) -> Void
@@ -12,6 +13,7 @@ struct RemoteMicRootView: View {
     init(
         model: BridgeAppModel,
         updateInformation: UpdateInformationStore,
+        allowsSoftwareUpdates: Bool = true,
         checkForUpdates: @escaping () -> Void,
         refreshUpdateInformation: @escaping () -> Void,
         setDockIconVisible: @escaping (Bool) -> Void,
@@ -20,6 +22,7 @@ struct RemoteMicRootView: View {
         self.model = model
         settings = model.settings
         self.updateInformation = updateInformation
+        self.allowsSoftwareUpdates = allowsSoftwareUpdates
         self.checkForUpdates = checkForUpdates
         self.refreshUpdateInformation = refreshUpdateInformation
         self.setDockIconVisible = setDockIconVisible
@@ -32,6 +35,7 @@ struct RemoteMicRootView: View {
                 SettingsView(
                     model: model,
                     updateInformation: updateInformation,
+                    allowsSoftwareUpdates: allowsSoftwareUpdates,
                     checkForUpdates: checkForUpdates,
                     refreshUpdateInformation: refreshUpdateInformation,
                     setDockIconVisible: setDockIconVisible,

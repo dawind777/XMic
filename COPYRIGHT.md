@@ -2,7 +2,7 @@
 
 [English](COPYRIGHT.en.md)
 
-**SayAll 上游与 XMmic 派生版本**
+**SayAll 上游与 XMic 派生版本**
 
 Copyright (C) 2026 SayAll contributors
 
@@ -19,8 +19,8 @@ Copyright (C) 2026 SayAll contributors
 
 本适配作品的软件代码按 `GPL-3.0-only` 发布。完整许可见 [LICENSE.md](LICENSE.md)，第三方来源和归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-## XMmic 派生修改与图标
+## XMic 派生修改与图标
 
-XMmic 基于上游 `HD838A/remote-mic-app` 修改。上游贡献者对其既有作品的版权保持不变；XMmic 的软件修改继续按 `GPL-3.0-only` 发布。
+XMic 基于上游 `HD838A/remote-mic-app` 修改。上游贡献者对其既有作品的版权保持不变；XMic 的软件修改继续按 `GPL-3.0-only` 发布。
 
-上游专有 App Icon 已从本派生版本的 `Resources/AppIcon.png` 和 `Resources/AppIcon.icns` 中替换。当前同名文件以及 `Resources/XMmicAppIcon.*` 是为 XMmic 新生成的独立图标，不主张上游品牌授权或官方关系。详情见 [LOGO-LICENSE.md](LOGO-LICENSE.md)。
+上游专有 App Icon 已从本派生版本的 `Resources/AppIcon.png` 和 `Resources/AppIcon.icns` 中替换。当前同名文件以及 `Resources/XMicAppIcon.*` 是为 XMic 新生成的独立图标，不主张上游品牌授权或官方关系。详情见 [LOGO-LICENSE.md](LOGO-LICENSE.md)。

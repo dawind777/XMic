@@ -1,6 +1,7 @@
 import AppKit
 import Foundation
 import Testing
+@testable import RemoteMic
 
 @Suite("Build signing")
 struct BuildSigningTests {
@@ -14,9 +15,9 @@ struct BuildSigningTests {
             encoding: .utf8
         )
 
-        #expect(scriptSource.contains("PERSONAL_APP_NAME:-XMmic"))
+        #expect(scriptSource.contains("PERSONAL_APP_NAME:-XMic"))
         #expect(scriptSource.contains("dist/SayAll.app"))
-        #expect(scriptSource.contains("Resources/XMmicAppIcon.icns"))
+        #expect(scriptSource.contains("Resources/XMicAppIcon.icns"))
         #expect(scriptSource.contains("CFBundleDisplayName"))
         #expect(scriptSource.contains("app.name"))
         #expect(scriptSource.contains("无线麦SayAll\\.app"))
@@ -24,6 +25,35 @@ struct BuildSigningTests {
         #expect(scriptSource.contains("s/无线麦/"))
         #expect(!scriptSource.contains("CFBundleIdentifier"))
         #expect(!scriptSource.contains("CFBundleExecutable"))
+        #expect(scriptSource.contains("XMicPersonalBuild -bool true"))
+        #expect(scriptSource.contains("SUEnableAutomaticChecks -bool false"))
+        #expect(scriptSource.contains("SUAutomaticallyUpdate -bool false"))
+        #expect(scriptSource.contains("plutil -remove SUFeedURL"))
+        #expect(scriptSource.contains("plutil -remove SUPublicEDKey"))
+    }
+
+    @Test func personalBuildMarkerDisablesSoftwareUpdates() {
+        #expect(SoftwareUpdateAvailability.isEnabled(infoDictionary: [:]))
+        #expect(SoftwareUpdateAvailability.isEnabled(
+            infoDictionary: [SoftwareUpdateAvailability.personalBuildInfoKey: false]
+        ))
+        #expect(!SoftwareUpdateAvailability.isEnabled(
+            infoDictionary: [SoftwareUpdateAvailability.personalBuildInfoKey: true]
+        ))
+    }
+
+    @Test func localBuildCanDisableOnlyTheNestedSwiftPMSandbox() throws {
+        let root = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let scriptSource = try String(
+            contentsOf: root.appendingPathComponent("scripts/build-app.sh"),
+            encoding: .utf8
+        )
+
+        #expect(scriptSource.contains("REMOTE_MIC_SWIFT_BUILD_DISABLE_SANDBOX:-0"))
+        #expect(scriptSource.contains("SWIFT_BUILD_SANDBOX_ARGS+=(--disable-sandbox)"))
     }
 
     @Test func appIconUsesTransparentMacOSAsset() throws {

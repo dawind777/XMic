@@ -2,10 +2,10 @@
 set -euo pipefail
 
 ROOT="${0:A:h:h}"
-PERSONAL_NAME="${PERSONAL_APP_NAME:-XMmic}"
+PERSONAL_NAME="${PERSONAL_APP_NAME:-XMic}"
 SOURCE_APP="$ROOT/dist/SayAll.app"
 PERSONAL_APP="$ROOT/dist/$PERSONAL_NAME.app"
-PERSONAL_ICON="$ROOT/Resources/XMmicAppIcon.icns"
+PERSONAL_ICON="$ROOT/Resources/XMicAppIcon.icns"
 
 if [[ "$#" -ne 0 ]]; then
   print -u2 "usage: $0"
@@ -34,6 +34,14 @@ plutil -replace CFBundleDisplayName -string "$PERSONAL_NAME" \
   "$PERSONAL_APP/Contents/Info.plist"
 plutil -replace CFBundleName -string "$PERSONAL_NAME" \
   "$PERSONAL_APP/Contents/Info.plist"
+plutil -insert XMicPersonalBuild -bool true \
+  "$PERSONAL_APP/Contents/Info.plist"
+plutil -replace SUEnableAutomaticChecks -bool false \
+  "$PERSONAL_APP/Contents/Info.plist"
+plutil -replace SUAutomaticallyUpdate -bool false \
+  "$PERSONAL_APP/Contents/Info.plist"
+plutil -remove SUFeedURL "$PERSONAL_APP/Contents/Info.plist" 2>/dev/null || true
+plutil -remove SUPublicEDKey "$PERSONAL_APP/Contents/Info.plist" 2>/dev/null || true
 
 for localization_dir in "$PERSONAL_APP"/Contents/Resources/*.lproj(N); do
   info_strings="$localization_dir/InfoPlist.strings"

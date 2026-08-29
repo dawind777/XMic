@@ -1,6 +1,6 @@
-# XMmic
+# XMic
 
-XMmic is a personal macOS Bluetooth voice-remote app derived from
+XMic is a personal macOS Bluetooth voice-remote app derived from
 [HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app). It retains the upstream BLE,
 ATVV voice, CoreAudio, IOHID, and virtual-audio functionality while introducing a redesigned
 macOS settings shell, a personal build workflow, and an independent icon.
@@ -12,8 +12,8 @@ macOS settings shell, a personal build workflow, and an independent icon.
 ## Upstream relationship
 
 - Upstream: [HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app)
-- Current upstream baseline: `1d3f28f32a37f84a57693a26c16a59a16770b197`
-- Fork changes: Loop-style settings sidebar, Luminare UI dependency, XMmic personal build, and a new remote-control icon
+- Current upstream baseline: `b65ae40308da35d026217f1e824e07b59af84e79`
+- Fork changes: Loop-style settings sidebar, Luminare UI dependency, XMic personal build, and a new remote-control icon
 - Compatibility identifiers such as `com.hd838a.RemoteMic`, the `RemoteMic` executable, and
   `MiRemoteV 2ch` remain unchanged to preserve permissions and device compatibility. Their presence
   does not imply an official identity or trademark license.
@@ -22,13 +22,13 @@ For official builds, notarized installers, complete documentation, and upstream 
 
 ## Download and install
 
-These links are for official upstream releases only; they do not distribute the modified XMmic build:
+These links are for official upstream releases only; they do not distribute the modified XMic build:
 
 - Latest stable release (Apple Silicon): [Download the upstream stable release](https://download.sayall.app/mac)
 - Latest pre-release (Apple Silicon / Intel): [View upstream releases](https://github.com/HD838A/remote-mic-app/releases)
 - Upstream public iPhone beta: [Join with TestFlight](https://testflight.apple.com/join/J8k8fb7v)
 
-XMmic is currently available only as the local source build described below.
+XMic is currently available only as the local source build described below.
 
 ## Local build
 
@@ -36,7 +36,7 @@ Open `Package.swift` in Xcode, select the `RemoteMic` scheme and `My Mac`, then 
 
 ```bash
 ./scripts/build-personal-app.sh
-open dist/XMmic.app
+open dist/XMic.app
 ```
 
 The output is ad-hoc signed for local testing only. This repository currently provides no Developer ID signed or Apple-notarized binary installer.
@@ -48,7 +48,7 @@ The software and modifications remain licensed under [`GPL-3.0-only`](LICENSE.md
 - Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - Copyright and provenance: [COPYRIGHT.en.md](COPYRIGHT.en.md)
 - Icon and upstream-brand notice: [LOGO-LICENSE.en.md](LOGO-LICENSE.en.md)
-- The upstream proprietary App Icon is not used by XMmic.
+- The upstream proprietary App Icon is not used by XMic.
 - “SayAll,” “无线麦,” and “Remote Mic” appear only for attribution, compatibility identifiers, and historical references. No upstream trademark license or endorsement is claimed.
 
 The software is provided without warranty as described by GPL-3.0.

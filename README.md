@@ -1,6 +1,6 @@
-# XMmic
+# XMic
 
-XMmic 是一个供个人使用的 macOS 蓝牙语音遥控器应用。它基于开源项目
+XMic 是一个供个人使用的 macOS 蓝牙语音遥控器应用。它基于开源项目
 [HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app) 修改，保留原项目的
 BLE、ATVV 语音、CoreAudio、IOHID 和虚拟音频设备能力，并重新设计了 macOS 界面、
 应用名称和图标。
@@ -13,8 +13,8 @@ BLE、ATVV 语音、CoreAudio、IOHID 和虚拟音频设备能力，并重新设
 ## 与上游的关系
 
 - 上游项目：[HD838A/remote-mic-app](https://github.com/HD838A/remote-mic-app)
-- 当前派生基线：上游 `main` 提交 `1d3f28f32a37f84a57693a26c16a59a16770b197`
-- 本版本新增：Loop 风格设置侧边栏、Luminare UI 依赖、XMmic 个人构建流程，以及新的科技感遥控器图标
+- 当前派生基线：上游 `main` 提交 `b65ae40308da35d026217f1e824e07b59af84e79`
+- 本版本新增：Loop 风格设置侧边栏、Luminare UI 依赖、XMic 个人构建流程，以及新的科技感遥控器图标
 - 保留兼容边界：`com.hd838a.RemoteMic` Bundle ID、`RemoteMic` 可执行文件名、
   `MiRemoteV 2ch` 设备名和既有协议标识暂未修改，目的是避免破坏系统权限、音频和设备兼容性；
   这些历史标识不代表官方身份或品牌授权
@@ -23,13 +23,13 @@ BLE、ATVV 语音、CoreAudio、IOHID 和虚拟音频设备能力，并重新设
 
 ## 下载与安装
 
-以下链接仅指向上游官方版本，不是 XMmic 修改版：
+以下链接仅指向上游官方版本，不是 XMic 修改版：
 
 - 最新正式版（Apple Silicon）：[下载上游正式版](https://download.sayall.app/mac)
 - 最新预览版（Apple Silicon / Intel）：[查看上游 Releases](https://github.com/HD838A/remote-mic-app/releases)
 - iPhone 上游公开测试版：[通过 TestFlight 加入](https://testflight.apple.com/join/J8k8fb7v)
 
-XMmic 当前仅提供下文所述的源码本地构建方式。
+XMic 当前仅提供下文所述的源码本地构建方式。
 
 ## 当前状态
 
@@ -42,11 +42,11 @@ XMmic 当前仅提供下文所述的源码本地构建方式。
 
 打开仓库中的 `Package.swift`，在 Xcode 中选择 `RemoteMic` Scheme 和 `My Mac`，然后运行。
 
-生成 XMmic 个人测试 App：
+生成 XMic 个人测试 App：
 
 ```bash
 ./scripts/build-personal-app.sh
-open dist/XMmic.app
+open dist/XMic.app
 ```
 
 产物使用 ad-hoc 本地签名，只适合当前 Mac 开发测试。不要把它描述成经过 Apple 公证的正式安装包。
@@ -71,7 +71,7 @@ open dist/XMmic.app
 - 上游及既有贡献者的版权继续归各自权利人所有
 - 第三方依赖和来源见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - 完整来源说明见 [COPYRIGHT.md](COPYRIGHT.md)
-- 原项目专有 App Icon 不用于 XMmic；本 Fork 使用独立生成的新图标，见
+- 原项目专有 App Icon 不用于 XMic；本 Fork 使用独立生成的新图标，见
   [LOGO-LICENSE.md](LOGO-LICENSE.md)
 - “SayAll”“无线麦”“Remote Mic”及相关名称仅在来源说明、兼容标识和历史引用中出现，
   不表示商标许可或官方关系

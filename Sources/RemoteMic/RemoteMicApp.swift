@@ -5,6 +5,14 @@ import Darwin
 import Sparkle
 import SwiftUI
 
+enum SoftwareUpdateAvailability {
+    static let personalBuildInfoKey = "XMicPersonalBuild"
+
+    static func isEnabled(infoDictionary: [String: Any]) -> Bool {
+        infoDictionary[personalBuildInfoKey] as? Bool != true
+    }
+}
+
 struct UpdateFeedSelection {
     let stableFeedURLString: String?
     private(set) var preReleaseFeedURL: URL?
@@ -174,6 +182,9 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
     private var updateFeedRefreshTask: Task<Void, Never>?
     private var updateFeedRefreshTimer: Timer?
     private var updaterStarted = false
+    private var allowsSoftwareUpdates: Bool {
+        SoftwareUpdateAvailability.isEnabled(infoDictionary: Bundle.main.infoDictionary ?? [:])
+    }
     private lazy var updaterController = SPUStandardUpdaterController(
         startingUpdater: false,
         updaterDelegate: self,
@@ -197,8 +208,10 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
             currentBuild: currentBuild,
             sparkleHadLaunchedBefore: UserDefaults.standard.bool(forKey: "SUHasLaunchedBefore")
         )
-        observeUpdatePreferences()
-        configureUpdater()
+        if allowsSoftwareUpdates {
+            observeUpdatePreferences()
+            configureUpdater()
+        }
         installTerminationSignalHandlers()
         configureApplicationMenu()
         installApplicationKeyboardShortcuts()
@@ -375,7 +388,9 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
         menu.addItem(.separator())
         menu.addItem(menuItem("menu.about", action: #selector(showAbout)))
         menu.addItem(versionMenuItem())
-        menu.addItem(menuItem("menu.check_for_updates", action: #selector(checkForUpdates)))
+        if allowsSoftwareUpdates {
+            menu.addItem(menuItem("menu.check_for_updates", action: #selector(checkForUpdates)))
+        }
         menu.addItem(menuItem("about.support.github", action: #selector(openGitHub)))
         menu.addItem(menuItem("about.support.website", action: #selector(openWebsite)))
         menu.addItem(.separator())
@@ -624,7 +639,7 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
     }
 
     private func startUpdaterIfNeeded() {
-        guard !updaterStarted else { return }
+        guard allowsSoftwareUpdates, !updaterStarted else { return }
         updaterController.updater.automaticallyChecksForUpdates =
             UpdateCheckPolicy(
                 checksForPreReleaseUpdates: model.settings.checksForPreReleaseUpdates
@@ -793,6 +808,7 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
             rootView: RemoteMicRootView(
                 model: model,
                 updateInformation: updateInformation,
+                allowsSoftwareUpdates: allowsSoftwareUpdates,
                 checkForUpdates: { [weak self] in self?.checkForUpdates() },
                 refreshUpdateInformation: { [weak self] in
                     self?.refreshUpdateInformation()
@@ -877,6 +893,7 @@ private final class RemoteMicAppDelegate: NSObject, NSApplicationDelegate, NSMen
     }
 
     private func performUpdateCheck(_ purpose: UpdateCheckPurpose) {
+        guard allowsSoftwareUpdates else { return }
         updateFeedRefreshTask?.cancel()
         updateFeedRefreshTask = Task { [weak self] in
             guard let self else { return }

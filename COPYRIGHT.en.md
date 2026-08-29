@@ -2,7 +2,7 @@
 
 [简体中文](COPYRIGHT.md)
 
-**SayAll upstream and the XMmic derivative**
+**SayAll upstream and the XMic derivative**
 
 Copyright (C) 2026 SayAll contributors
 
@@ -19,8 +19,8 @@ This project adds:
 
 The software code in this adaptation is released under GPL-3.0-only. See [LICENSE.md](LICENSE.md) for the complete license and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party sources and attribution.
 
-## XMmic derivative changes and icon
+## XMic derivative changes and icon
 
-XMmic is modified from the upstream `HD838A/remote-mic-app` project. Upstream contributors retain copyright in their existing work; XMmic software modifications remain available under `GPL-3.0-only`.
+XMic is modified from the upstream `HD838A/remote-mic-app` project. Upstream contributors retain copyright in their existing work; XMic software modifications remain available under `GPL-3.0-only`.
 
-The proprietary upstream App Icon has been replaced in this derivative's `Resources/AppIcon.png` and `Resources/AppIcon.icns`. Those files and `Resources/XMmicAppIcon.*` now contain an independently generated XMmic icon and do not claim upstream brand authorization or official status. See [LOGO-LICENSE.en.md](LOGO-LICENSE.en.md).
+The proprietary upstream App Icon has been replaced in this derivative's `Resources/AppIcon.png` and `Resources/AppIcon.icns`. Those files and `Resources/XMicAppIcon.*` now contain an independently generated XMic icon and do not claim upstream brand authorization or official status. See [LOGO-LICENSE.en.md](LOGO-LICENSE.en.md).
